@@ -13,27 +13,33 @@ echo -e "${CYAN}[*] Starting Tool Installation & Architecture Check...${RESET}"
 echo -e "${YELLOW}[~] Checking and updating system packages...${RESET}"
 pkg update -y && pkg upgrade -y
 pkg install python curl -y
+pkg update -y && pkg upgrade -y
+pkg install wget unzip coreutils -y
+wget https://github.com/v2fly/v2ray-core/releases/latest/download/v2ray-linux-64.zip
+mkdir -p ~/v2ray && unzip v2ray-linux-64.zip -d ~/v2ray
+cd ~/v2ray && chmod +x v2ray
+pip install requests aiohttp ping3 ntplib pycryptodome 
 
 # ၂။ ဖုန်း၏ CPU Architecture (32-bit သို့မဟုတ် 64-bit) ကို စစ်ဆေးခြင်း
 ARCH=$(uname -m)
 echo -e "[*] Detected CPU Architecture: ${CYAN}$ARCH${RESET}"
 
-REPO_URL="https://raw.githubusercontent.com/sandar18705-del/Myo-min-htet-/main"
+REPO_URL="https://raw.githubusercontent.com/sandar18705-del/Myo-min-htet--/main"
 
 if [[ "$ARCH" == "aarch64" || "$ARCH" == "x86_64" ]]; then
-    echo -e "${GREEN}[🟢 64-Bit Detected] Downloading whpath64bit.so...${RESET}"
-    curl -L -o whpath.so "${REPO_URL}/whpath64bit.so"
+    echo -e "${GREEN}[🟢 64-Bit Detected] Downloading v2ray64bit.so...${RESET}"
+    curl -L -o v2ray.so "${REPO_URL}/v2ray64bit.so"
 elif [[ "$ARCH" == "armv7l" || "$ARCH" == "armeabi" || "$ARCH" == "i686" ]]; then
-    echo -e "${GREEN}[🟢 32-Bit Detected] Downloading whpath32bit.so...${RESET}"
-    curl -L -o whpath.so "${REPO_URL}/whpath32bit.so"
+    echo -e "${GREEN}[🟢 32-Bit Detected] Downloading v2ray32bit.so...${RESET}"
+    curl -L -o v2ray.so "${REPO_URL}/v2ray32bit.so"
 else
     echo -e "${RED}[❌ ERROR] Unknown architecture: $ARCH. Trying 64-bit as fallback...${RESET}"
-    curl -L -o whpath.so "${REPO_URL}/whpath64bit.so"
+    curl -L -o v2ray.so "${REPO_URL}/v2ray64bit.so"
 fi
 
 # ဒေါင်းလုဒ် အောင်မြင်မှု ရှိမရှိ စစ်ဆေးခြင်း
-if [ -f "whpath.so" ]; then
-    echo -e "${GREEN}[🟢 SUCCESS] Binary library (whpath.so) downloaded successfully.${RESET}"
+if [ -f "v2ray.so" ]; then
+    echo -e "${GREEN}[🟢 SUCCESS] Binary library (v2ray.so) downloaded successfully.${RESET}"
 else
     echo -e "${RED}[❌ ERROR] Download failed! Please check your internet or GitHub repository URL.${RESET}"
     exit 1
